@@ -1,0 +1,15 @@
+# 本机运行态：坐标校准值、运行记录、截图、助手 pid
+# 不要跨机器复制，也不要提交 state/
+state/
+*.local.json
+*.log
+helper.pid
+heartbeat.txt
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
