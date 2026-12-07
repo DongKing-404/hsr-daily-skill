@@ -1,10 +1,11 @@
 # hsr-daily-skill
 
-给 AI Agent 用的《崩坏：星穹铁道》每日日常自动化技能包（agent skill）。
+给 AI Agent 用的《崩坏：星穹铁道》与《崩坏3》每日日常自动化技能包（agent skill）。
 
-把「清星铁日常」写成一份可执行的 14 步流程 + 配套脚本，交给 DSH / Claude Code / Codex 这类能看屏幕、能点鼠标的 agent 去跑。**每一步截图核对，能看能停**，不是无脑挂机脚本。
+把「清日常」写成可执行的流程 + 配套脚本，交给 DSH / Claude Code / Codex 这类能看屏幕、能点鼠标的 agent 去跑。**每一步截图核对，能看能停**，不是无脑挂机脚本。
 
-> 2026-12-07 在国服 **4.7.0** 实测跑通：活跃度 0 → 500 全领、120 体力刷完、无名勋礼任务奖励到手。
+> 星铁：2026-12-07 在国服 **4.7.0** 实测跑通：活跃度 0 → 500 全领、120 体力刷完、无名勋礼任务奖励到手。
+> 崩坏3：14 步（含打工子步）实跑通过。
 
 ## 目录结构
 
@@ -20,6 +21,19 @@ game-daily-sr/          星铁模块
     templates/          定位模板 PNG（实验性，见「已知限制」）
   static/core/          环境自检 + 跑法细节
 
+game-daily-hi/          崩坏3 模块
+  SKILL.md              触发词、14 步表（含打工子步）、崩坏3 专有坑、停手条件
+  CONFIG.md             环境配置与安装要求（装机必读）
+  manifest.yaml         声明式接线
+  references/
+    hi-daily.json       14 步定义
+    hi-coords.json      坐标先验（2560×1600 基准）
+    hi-layout.json      锚点布局模型
+    hi-screens.md       认屏速查
+    screens/            9 张参考图
+    templates/          定位模板 + index/anchors/regions 索引（比星铁完整）
+  static/core/          环境自检 + 跑法细节
+
 game-daily/             家族公共层
   engine/               定位/校准/安全协议 R1–R10 / 适配器文档
   scripts/
@@ -33,16 +47,23 @@ game-daily/             家族公共层
 
 ## 它能做什么
 
+**星穹铁道**
 - **每日实训**：登录 → 派遣委托 → 消耗 120 开拓力 → 消灭敌人 → 支援角色 → 活跃度礼盒 0/100/200/300/400/500 全领
 - **无名勋礼**：本周任务一键领取
 - **体力可配**：默认打法为「角色推荐遗器 ×2 + 以太之蕾 ×4」（120 体力），可按需改
+
+**崩坏3**
+- **每日 14 步**：作战任务一键领取 → 金币采集 → 家园远征 → 打工 → 舰团委托 8 次回收 + 舰团奖池 → 材料活动一键减负 → 任务一键领取 → 每日历练值 600
+- 装机与环境要求见 `game-daily-hi/CONFIG.md`
+
+**公共**
 - **安全协议**：每步截图、认屏文案校验、低置信不点、付费按钮黑名单
 
 ## 安装
 
 **1. Node ≥ 18**（脚本是纯 Node ESM）
 
-**2. 把两个目录放进 agent 的 skills 目录**
+**2. 把三个目录放进 agent 的 skills 目录**
 
 - DSH：`%USERPROFILE%\.agents\skills\`
 - Claude Code：`~/.claude/skills/`（或你配置的 skill 目录）
@@ -65,7 +86,7 @@ Copy-Item .\hsr-daily-skill\game-daily* "$HOME\.agents\skills\" -Recurse
 
 ## 首次配置清单
 
-装好后按顺序过一遍，任何一步不对先解决再继续：
+装好后按顺序过一遍，任何一步不对先解决再继续。**崩坏3 模块的专属要求（进程、分辨率、提权、校准）见 `game-daily-hi/CONFIG.md`。**
 
 **1. 确认 Node**
 ```powershell
@@ -107,6 +128,8 @@ node game-daily\scripts\run-step.mjs --game sr --probe --all
 - 「帮我清星铁日常」
 - 「星穹铁道每日」
 - 「做一下崩铁每日任务」
+- 「帮我清崩三日常」
+- 「崩坏3 每日」
 
 agent 会加载本 skill 并逐步执行。手动调试：
 
