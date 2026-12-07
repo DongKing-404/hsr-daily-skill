@@ -63,6 +63,43 @@ Copy-Item .\hsr-daily-skill\game-daily* "$HOME\.agents\skills\" -Recurse
 
 > 星铁 `StarRail.exe` 是 `requireAdministrator`。普通权限进程的合成鼠标会被 UIPI 拦截（`Windows rejected cursor positioning`），所以点击必须由管理员权限的助手发出，或走键盘路径。
 
+## 首次配置清单
+
+装好后按顺序过一遍，任何一步不对先解决再继续：
+
+**1. 确认 Node**
+```powershell
+node -v   # 需要 ≥ 18
+```
+
+**2. 确认进程名与本机一致**
+
+仓库默认：游戏 `StarRail.exe`、窗口类 `UnityWndClass`、启动器 `HYP`。
+- 如果你用独立客户端或别的启动器，改两处：`game-daily/scripts/probe.mjs` 的 `GAMES.sr`、`game-daily-sr/manifest.yaml` 的 `game.process`
+- 游戏安装路径**不在仓库里**（每台机器不同，也不该提交），脚本不依赖绝对路径
+
+**3. 环境自检**
+```powershell
+node game-daily\scripts\probe.mjs --game sr --pretty
+```
+看 `screen`（物理分辨率）、`launcher`/`game`（进程是否在跑）、`helper`（提权助手心跳）、`adapterHints`（推荐用哪条通道）。
+
+**4. 分辨率校准（必须）**
+
+模板与坐标基准是 **2560×1600**。不是这个分辨率的机器，先按 `game-daily/engine/calibration.md` 校准；不想校准就直接走 computer-use 手推（不需要模板）。
+
+**5. 启动提权助手**（没有原生 computer-use 时）
+```powershell
+Start-Process powershell -Verb RunAs -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File','<REPO>\game-daily\scripts\helper.ps1','-StateDir','<REPO>\game-daily-sr\state'
+```
+会弹一次 UAC。助手常驻，读 `state/cmd.txt`、写 `state/out.jsonl`、心跳 `state/heartbeat.txt`。
+
+**6. 演练验证（不点击）**
+```powershell
+node game-daily\scripts\run-step.mjs --game sr --probe --all
+```
+每步截图 + 定位，全部通过（exit 0）再开始真实操作。
+
 ## 用法
 
 在 agent 里说：
