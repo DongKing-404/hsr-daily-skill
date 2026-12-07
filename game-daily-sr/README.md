@@ -86,6 +86,10 @@ node game-daily\scripts\run-step.mjs --game sr --probe --all
 - 电脑操作能力：DSH 的 `dsh-computer-use-win`、Claude Code 自带 computer-use，或 `game-daily/scripts/helper.ps1` 提权助手
 - 分辨率：模板基于 2560×1600；**4K / 高 DPI 屏必须自行校准**，否则脚本定位不可用（见根 README「已知限制」）
 
+## ⚠️ 风险声明
+
+**使用本模块不保证账号安全，也不能保证不会被封号。** 自动化操作可能违反游戏服务条款，存在账号处罚的真实风险，后果自负。详见仓库根目录 README 的免责声明。
+
 ## License
 
 [GPL-3.0](../LICENSE)
